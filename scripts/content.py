@@ -1,3 +1,4 @@
+import re
 # Contenido de las publicaciones de diciembre 2026 para @horospococl
 SIGNS = ["Aries", "Tauro", "Géminis", "Cáncer", "Leo", "Virgo", "Libra",
          "Escorpio", "Sagitario", "Capricornio", "Acuario", "Piscis"]
@@ -224,3 +225,17 @@ for cid, d, a, b, good, bad, ver in _C:
                  f"¿Qué combinación analizamos la próxima semana?\n\n#{ta} #{tb} #compatibilidad #compatibilidadzodiacal "
                  + TAGS + "\n\nSíguenos en @horospococl para tu horóscopo diario 🔮")))
 POSTS_ALL = POSTS + COMPAT
+
+# Instagram limita a 5 hashtags por post (desde dic-2025): 3 del tema + 2 fijos de marca.
+BASE_TAGS = ["#horoscopo", "#horoscopochile"]
+def limit_tags(caption, n=5):
+    tags = re.findall(r"#[\wáéíóúñü]+", caption)
+    specific = [t for t in tags if t not in BASE_TAGS and t not in TAGS.split()]
+    keep = []
+    for t in specific[:n - len(BASE_TAGS)] + BASE_TAGS:
+        if t not in keep: keep.append(t)
+    body = re.sub(r"(\s*#[\wáéíóúñü]+)+", "", caption.split("\n\nSíguenos")[0]).rstrip()
+    return body + "\n\n" + " ".join(keep[:n]) + "\n\nSíguenos en @horospococl para tu horóscopo diario 🔮"
+
+for _p in POSTS_ALL:
+    _p["caption"] = limit_tags(_p["caption"])
