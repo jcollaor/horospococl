@@ -13,7 +13,7 @@ Registro que lee y actualiza cada revisión semanal (domingo). Cada revisión pa
 
 | Fecha | Seguidores | Posts | Nota |
 |---|---|---|---|
-| 2026-11-29 | (pendiente: sale del registro `metricas-2026-11-29` a las 19:00) | 15 en feed (RPC Media) | Primera medición |
+| 2026-11-29 | 3 | 16 | Primera medición (ruta de métricas OK). Últimos 7 días (22–29 nov, 9 posts, solo carruseles de horóscopo): alcance sumado 17, vistas 52, 7 interacciones, 0 guardados/compartidos/follows. Alcance de 1–4 por post = casi sin descubrimiento. Mejor: Luna llena 26-nov (2 likes + 1 comentario); más vistas: Cuarto creciente 17-nov (22). |
 
 ## Metas mensuales
 
@@ -45,4 +45,5 @@ Registro que lee y actualiza cada revisión semanal (domingo). Cada revisión pa
 
 ## Bitácora de revisiones
 
+- 2026-11-29 (noche): ruta de métricas verificada; línea base 3 seguidores. Meta de diciembre se fija el 6-dic.
 - 2026-11-29: se crea este archivo. Métricas integradas en 7199948 (sábados). Captions recortados a 5 hashtags. Sin piezas nuevas: los próximos 14 días ya tenían 6 piezas por semana.
