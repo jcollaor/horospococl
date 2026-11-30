@@ -6,7 +6,7 @@ Registro que lee y actualiza cada revisión semanal (domingo). Cada revisión pa
 
 - El plan gratis de Make permite **solo 2 escenarios activos** (horóscopo 7042839 + Reels/memes 7199948). No se puede activar un tercero ni crear "tools".
 - Por eso las métricas van dentro del escenario 7199948 como **3.ª ruta del router** ("Sábado (o 29-nov): métricas"). Corre a las 19:00 de cada **sábado** (y una vez el 29-11-2026). Hace: GetUserData (seguidores) → GetUserMedia (25 últimos posts) → GetMediaInsights (reach, views, likes, comments, saved, shares, follows, total_interactions) → TextAggregator → guarda en el data store 211917 con key `metricas-YYYY-MM-DD`: `img1` = seguidores, `img2` = n.º de posts, `caption` = líneas `id|timestamp|tipo|métrica|valor|caption(25)`. Todos los módulos tienen manejador Ignore para no afectar la publicación.
-- **Ojo:** el escenario lee primero el registro del día (GetRecord). Para asegurar que el flujo siga los días sin post, cada sábado sin publicación necesita un registro "placeholder" `tipo: metricas` (ya creados: 29-nov, 5-dic, 12-dic, 19-dic, 2-ene, 9-ene; el 26-dic tiene c04). **Al extender el calendario, crear el placeholder de cada sábado libre.** Si después se pone un post ese sábado, se reemplaza el registro y las métricas igual corren.
+- **Ojo:** el escenario lee primero el registro del día (GetRecord). Para asegurar que el flujo siga los días sin post, cada sábado sin publicación necesita un registro "placeholder" `tipo: metricas` (ya creados: 29-nov, 12-dic, 19-dic, 2-ene, 9-ene; el 26-dic tiene c04). **Al extender el calendario, crear el placeholder de cada sábado libre.** Si después se pone un post ese sábado, se reemplaza el registro y las métricas igual corren.
 - Escenario on-demand "Métricas @horospococl" (7231757) quedó creado pero **inactivo** por el límite del plan. Si Jorge sube de plan, activarlo y usarlo con scenarios_run.
 
 ## Seguidores (evolución)
@@ -21,7 +21,7 @@ Registro que lee y actualiza cada revisión semanal (domingo). Cada revisión pa
 
 ## Estado del contenido
 
-- 2026-11-29: calendario programado hasta el 14-01-2027 (29 piezas: Reels top3, signo, compatibilidades, "tu semana en una palabra", memes de 12 signos, cábala de Año Nuevo). Primer Reel: 30-nov 19:00. Días libres: 5, 12, 19, 24, 28, 29, 31-dic y enero salvo 3, 7, 10, 14.
+- 2026-11-29: calendario programado hasta el 14-01-2027 (29 piezas: Reels top3, signo, compatibilidades, "tu semana en una palabra", memes de 12 signos, cábala de Año Nuevo). Primer Reel: 30-nov 19:00. Días libres: 12, 19, 24, 28, 29, 31-dic y enero salvo 3, 7, 10, 14.
 - Hasta el 29-nov solo se han publicado los carruseles del horóscopo diario (no hay Reels/memes aún), así que no hay comparación de formatos todavía.
 
 ## Ideas en prueba y resultados
@@ -32,6 +32,7 @@ Registro que lee y actualiza cada revisión semanal (domingo). Cada revisión pa
 | 2026-11-26 | "Tu semana en una palabra" todos los domingos | en calendario | — |
 | 2026-11-26 | Memes de 12 signos (carrusel 4 láminas) | en calendario | — |
 | 2026-11-29 | Captions con máx. 5 hashtags (3 del tema + #horoscopo #horoscopochile). Instagram limita a 5 desde dic-2025 | implementado en content.py y en los 29 registros del data store | — |
+| 2026-11-30 | Collab "El menú del zodiaco": muestra x01 ("Lo que pides en la picada") el sáb 5-dic, reemplaza el placeholder (métricas siguen corriendo). Versión con local real: `menu_post` en content.py, DM en COLLAB.md | esperando que Jorge consiga local | — |
 | 2026-11-27 | Historias "El Juicio del Zodiaco" (encuesta) | propuesta a Jorge, sin respuesta | — |
 
 ## Lo que se dejó de hacer
