@@ -239,3 +239,30 @@ def limit_tags(caption, n=5):
 
 for _p in POSTS_ALL:
     _p["caption"] = limit_tags(_p["caption"])
+
+# Serie "El menú del zodiaco" (collab con locales chilenos). x01 = versión genérica / muestra para invitar locales.
+def menu_post(pid, date, items, local=None, handle=None):
+    lugar = local or "la picada"
+    cap = (f"Horóscopo de {lugar}: tu pedido según tu signo 🍔🌭✨ Busca el tuyo y etiqueta con quién vas a ir 👇 "
+           f"¿Le achuntamos? Comenta tu signo y lo que pides de verdad 😂")
+    if handle: cap += f"\n\nCon {handle} 🤝"
+    cap += "\n\n#comidachilena #picada #menudelzodiaco"
+    return dict(id=pid, date=date, kind="grid12", hook=f"Lo que pides en {lugar} según tu signo",
+                items=weekly(items), cta="Etiqueta con quién vas a ir",
+                caption=limit_tags(cap + " " + TAGS))
+
+MENU = [menu_post("x01", "2026-12-05", [
+    "Completo italiano. Al tiro y sin mirar la carta.",
+    "Chorrillana “pa' compartir”. No comparte.",
+    "Dos cosas distintas y prueba lo de todos",
+    "Cazuela, como la de la abuela",
+    "El sánguche más grande de la carta",
+    "Ensalada… y te roba papas fritas",
+    "Lo mismo que tú. No pudo decidir.",
+    "Todo con harto ají. Pero HARTO.",
+    "El plato raro que nadie conoce",
+    "El menú del día: es lo más conveniente",
+    "Algo que no está en la carta",
+    "Sopaipillas, aunque haga 30 grados",
+])]
+POSTS_ALL += MENU
