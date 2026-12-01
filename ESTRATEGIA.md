@@ -33,7 +33,7 @@ Registro que lee y actualiza cada revisión semanal (domingo). Cada revisión pa
 | 2026-11-26 | Memes de 12 signos (carrusel 4 láminas) | en calendario | — |
 | 2026-11-29 | Captions con máx. 5 hashtags (3 del tema + #horoscopo #horoscopochile). Instagram limita a 5 desde dic-2025 | implementado en content.py y en los 29 registros del data store | — |
 | 2026-11-30 | Collab "El menú del zodiaco": muestra x01 ("Lo que pides en la picada") el sáb 5-dic, reemplaza el placeholder (métricas siguen corriendo). Versión con local real: `menu_post` en content.py, DM en COLLAB.md | esperando que Jorge consiga local | — |
-| 2026-11-30 | Serie "Horóscopo picante 🌶️" los sábados (m22 el 12-dic). Jorge quería girar toda la cuenta a erótico; se acordó solo una serie pícara no explícita. Comparar alcance/compartidos vs. el resto antes de darle más espacio | en calendario | — |
+| 2026-11-30 | Serie "Horóscopo picante 🌶️" los sábados (m22 adelantado al mié 2-dic a pedido de Jorge; r03 Sagitario movido al 12-dic). Jorge quería girar toda la cuenta a erótico; se acordó solo una serie pícara no explícita. Comparar alcance/compartidos vs. el resto antes de darle más espacio | en calendario | — |
 | 2026-11-27 | Historias "El Juicio del Zodiaco" (encuesta) | propuesta a Jorge, sin respuesta | — |
 
 ## Lo que se dejó de hacer

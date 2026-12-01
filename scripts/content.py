@@ -32,7 +32,7 @@ POSTS = [
                     "En realidad, él/ella lo dejó en visto primero",
                     "Ya se imaginó una teleserie con final triste"]),
       caption="Cada signo cuando lo dejan en visto 📱😶 Desliza y busca el tuyo 👉 ¿Cuál eres tú? Comenta tu signo 👇\n\n#memes #visto "),
- dict(id="r03", date="2026-12-02", kind="sign",
+ dict(id="r03", date="2026-12-12", kind="sign",
       sign="Sagitario", hook="Temporada de Sagitario: lo que nadie te dice",
       items=["Dice 'voy al tiro' y aparece en 2 horas",
              "Su honestidad no tiene filtro (ni anestesia)",
@@ -268,7 +268,7 @@ MENU = [menu_post("x01", "2026-12-05", [
 POSTS_ALL += MENU
 
 # Serie "Horóscopo picante 🌶️" (sábados): coqueteo con humor, nada explícito (para no perder recomendaciones).
-PICANTE = [dict(id="m22", date="2026-12-12", kind="meme", serie="HORÓSCOPO PICANTE",
+PICANTE = [dict(id="m22", date="2026-12-02", kind="meme", serie="HORÓSCOPO PICANTE",
       hook="Cómo coquetea cada signo",
       items=weekly(["“Estoy afuera”. No avisó que venía.",
                     "Te invita a comer. La comida ES el coqueteo.",
@@ -283,6 +283,6 @@ PICANTE = [dict(id="m22", date="2026-12-12", kind="meme", serie="HORÓSCOPO PICA
                     "Te habla de teorías conspirativas a las 3 AM",
                     "Ya le puso nombre a sus futuros hijos"]),
       caption=limit_tags("Cómo coquetea cada signo 🌶️😏 Desliza 👉 y etiqueta a quien te coquetea así 👀 "
-                         "¿Le achuntamos con el tuyo? Comenta tu signo 👇\n\nNueva serie: Horóscopo picante, todos los sábados 🌶️"
+                         "¿Le achuntamos con el tuyo? Comenta tu signo 👇\n\nNueva serie: Horóscopo picante 🌶️ ¿Quieres más? Comenta con un 🌶️"
                          "\n\n#horoscopopicante #coqueteo #signos " + TAGS))]
 POSTS_ALL += PICANTE
