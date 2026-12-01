@@ -126,13 +126,41 @@ def sc_cta(text):
     d.text((W // 2, 1180), "@horospococl", font=F(BOLD, 72), fill=GOLD, anchor="ma")
     return im
 
+CARD_TINTS = [(120, 40, 140), (40, 70, 150), (150, 50, 90), (30, 110, 120), (140, 90, 30), (80, 40, 160)]
+def sc_card(label, n, text):
+    im, d = new_layer()
+    d.rounded_rectangle([110, 330, 970, 1400], radius=60, fill=CARD_TINTS[n % 6] + (235,), outline=GOLD, width=8)
+    # icono de pausa
+    d.rounded_rectangle([490, 400, 520, 470], radius=6, fill=WHITE); d.rounded_rectangle([560, 400, 590, 470], radius=6, fill=WHITE)
+    d.text((W // 2, 520), label, font=F(BOLD, 58), fill=GOLD, anchor="ma")
+    d.text((W // 2, 610), f"{n + 1}", font=F(BOLD, 150), fill=(255, 255, 255, 90), anchor="ma")
+    f = F(BOLD, 78); hh = block_h(text, f, 760)
+    text_block(d, text, f, 1080 - hh // 2, WHITE, maxw=760)
+    return im
+
+def sc_pausa_hook(text):
+    im, d = new_layer()
+    d.text((W // 2, 430), "¡PAUSA EL VIDEO!", font=F(BOLD, 96), fill=(255, 120, 110), anchor="ma")
+    d.rounded_rectangle([470, 600, 520, 740], radius=10, fill=GOLD); d.rounded_rectangle([560, 600, 610, 740], radius=10, fill=GOLD)
+    f = F(BOLD, 80); text_block(d, text, f, 860, WHITE, maxw=880)
+    d.text((W // 2, 1290), "Tienes que ser rápido/a…", font=F(MED, 52), fill=LAV, anchor="ma")
+    return im
+
 def footer():
     im, d = new_layer()
     d.text((W // 2, 1560), "@horospococl", font=F(BOLD, 40), fill=(245, 194, 107, 200), anchor="ma")
     return np.asarray(im, np.float32) / 255.0
 
 def scenes_for(p):
-    k = p["kind"]; S = [(sc_hook(p["hook"], p.get("serie")), 3.0)]
+    k = p["kind"]
+    if k == "pausa":  # cartas rápidas sin transición; 2 vueltas en distinto orden
+        S = [(sc_pausa_hook(p["hook"]), 3.2)]
+        cards = [sc_card(p["label"], i, t) for i, t in enumerate(p["cards"])]
+        order = list(range(12)) + [7, 2, 10, 5, 0, 9, 3, 11, 6, 1, 8, 4]
+        S += [(cards[i], 0.5, "fast") for i in order]
+        S.append((sc_cta(p["cta"]), 3.5))
+        return S
+    S = [(sc_hook(p["hook"], p.get("serie")), 3.0)]
     if k == "top3":
         for i, (s, r) in enumerate(p["items"]):
             S.append((sc_top(3 - i, s, r), 3.3))
@@ -185,12 +213,25 @@ def render_reel(p):
     seed = int(hashlib.md5(p["id"].encode()).hexdigest()[:8], 16)
     bg, stars = make_background(W, H, seed)
     foot = footer()
-    S = [(np.asarray(im, np.float32) / 255.0, d) for im, d in scenes_for(p)]
+    SC = scenes_for(p)
+    fast = [len(x) > 2 for x in SC]
+    S = [(np.asarray(x[0], np.float32) / 255.0, x[1]) for x in SC]
     dur = sum(d for _, d in S)
     wav = f"/tmp/{p['id']}.wav"
     import wave
     with wave.open(wav, "wb") as wf:
-        wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes(make_audio(dur, seed).tobytes())
+        wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR); 
+        au = make_audio(dur, seed)
+        if any(fast):  # "tic" en cada cambio de carta
+            t0 = 0.0
+            for (_, d), fz in zip(S, fast):
+                if fz:
+                    n = int(0.06 * SR); i0 = int(t0 * SR); u = np.arange(n) / SR
+                    tick = (np.sin(2 * np.pi * 1800 * u) * np.exp(-u * 70) * 9000).astype(np.int32)
+                    seg = au[i0:i0 + n].astype(np.int32) + tick[:len(au[i0:i0 + n]), None]
+                    au[i0:i0 + n] = np.clip(seg, -32767, 32767).astype(np.int16)
+                t0 += d
+        wf.writeframes(au.tobytes())
     out = os.path.join(OUT_R, f"{p['id']}.mp4")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
@@ -207,7 +248,9 @@ def render_reel(p):
         lay, d = S[si]; lt = t - starts[si]
         a_in = ease(lt / 0.4) if si > 0 or lt < 0.4 else 1
         a_out = 1 if si == len(S) - 1 else min(1, max(0, (d - lt) / 0.25))
-        alpha = a_in * a_out; dy = int((1 - ease(lt / 0.4)) * 40)
+        if fast[si]: a_in = 1
+        if si + 1 < len(S) and fast[si + 1]: a_out = 1
+        alpha = a_in * a_out; dy = 0 if fast[si] else int((1 - ease(lt / 0.4)) * 40)
         L = lay if dy == 0 else np.concatenate([np.zeros((dy, W, 4), np.float32), lay[:-dy]], axis=0)
         aa = L[..., 3:4] * alpha
         frame = frame * (1 - aa) + L[..., :3] * 255 * aa

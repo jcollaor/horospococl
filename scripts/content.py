@@ -321,3 +321,25 @@ PICANTE2 = [
       caption=limit_tags("Cómo besa cada signo 💋🌶️ Busca el tuyo y comenta si le achuntamos 👇 Etiqueta a quien quieres que lo compruebe 😏\n\nHoróscopo picante 🌶️" + _PIC_TAGS)),
 ]
 POSTS_ALL += PICANTE2
+
+# Formato "¡Pausa el video!" ⏸️: 12 cartas pasan rápido, cada uno pausa y comenta qué le salió.
+PAUSA = [dict(id="z01", date="2026-12-29", kind="pausa",
+      hook="Pausa el video y descubre lo que te trae 2027",
+      label="2027 TE TRAE…",
+      cards=["Un viaje que no tenías en los planes",
+             "Plata extra cuando menos lo esperas",
+             "Un amor de verano que se queda",
+             "Por fin cumples esa meta que venías postergando",
+             "Una amistad nueva que te cambia el año",
+             "Una pega nueva (y mejor pagada)",
+             "Te reconcilias con alguien importante",
+             "Cambio de casa. O de pieza. Algo es algo.",
+             "Tu ex vuelve… y tú ya estás en otra",
+             "Paz mental. La que tanto pediste.",
+             "Un carrete legendario del que se hablará años",
+             "Te ganas algo: rifa, sorteo o premio"],
+      cta="Comenta qué te salió",
+      caption=limit_tags("¡Pausa el video! ⏸️ ¿Qué te trae 2027? 🔮 Comenta qué te salió 👇 "
+                         "Mándaselo a tu amigo/a para ver qué le toca a él/ella y guárdalo 📌 para ver si se cumple ✨"
+                         "\n\n#2027 #añonuevo #pausaelvideo " + TAGS))]
+POSTS_ALL += PAUSA
