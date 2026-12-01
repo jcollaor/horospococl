@@ -286,3 +286,38 @@ PICANTE = [dict(id="m22", date="2026-12-02", kind="meme", serie="HORÓSCOPO PICA
                          "¿Le achuntamos con el tuyo? Comenta tu signo 👇\n\nNueva serie: Horóscopo picante 🌶️ ¿Quieres más? Comenta con un 🌶️"
                          "\n\n#horoscopopicante #coqueteo #signos " + TAGS))]
 POSTS_ALL += PICANTE
+
+_PIC_TAGS = " #horoscopopicante #coqueteo #signos " + TAGS
+PICANTE2 = [
+ dict(id="p02", date="2026-12-19", kind="top3", serie="HORÓSCOPO PICANTE",
+      hook="Los 3 signos más coquetos del zodiaco",
+      items=[("Leo", "Sabe que es irresistible. Y lo usa."),
+             ("Libra", "Coquetea hasta con el garzón. Sin darse cuenta."),
+             ("Escorpio", "No dice nada. Solo te mira. Y funciona.")],
+      cta="Etiqueta al más coqueto que conoces",
+      caption=limit_tags("Los 3 signos más coquetos del zodiaco 🌶️😏 ¿Te tocó uno? Etiqueta al más coqueto que conoces 👇\n\nHoróscopo picante 🌶️ Comenta con un 🌶️ si quieres más" + _PIC_TAGS)),
+ dict(id="p03", date="2027-01-02", kind="meme", serie="HORÓSCOPO PICANTE",
+      hook="Cada signo cuando le escribe a su crush a las 2 AM",
+      items=weekly(["“¿Estás despierto/a?” Sin saludar.",
+                    "“¿Tienes hambre? Tengo completos.”",
+                    "Le manda un audio de 7 minutos",
+                    "“Me acordé de ti” y una foto de la luna",
+                    "Una selfie “sin querer”",
+                    "Escribe, borra, corrige, borra. No manda nada.",
+                    "“Holi, ¿qué haces?” con 3 emojis",
+                    "“Ven.” Punto. Nada más.",
+                    "“Estoy en tu barrio” (no lo está)",
+                    "Está durmiendo. Mañana trabaja.",
+                    "Le manda un meme de astronomía. Es su forma.",
+                    "Le escribe una carta de amor que nunca envía"]),
+      caption=limit_tags("Cada signo cuando le escribe a su crush a las 2 AM 📱🌙 Desliza 👉 y mándaselo a tu crush (si te atreves) 😏 ¿Cuál eres tú? Comenta tu signo 👇\n\nHoróscopo picante 🌶️" + _PIC_TAGS)),
+ dict(id="p04", date="2027-01-09", kind="grid12", serie="HORÓSCOPO PICANTE",
+      hook="Cómo besa cada signo",
+      items=weekly(["Con pasión y sin avisar", "Lento, sin ningún apuro", "Entre risas y conversa",
+                    "Con los ojos cerrados y el corazón", "De película, con música de fondo", "Perfecto. Lo ensayó.",
+                    "Romántico y con buena luz", "Intenso. Te deja pensando días.", "Espontáneo, en cualquier parte",
+                    "Pocos, pero inolvidables", "Cuando menos lo esperas", "Como en un sueño"]),
+      cta="Comenta tu signo: ¿le achuntamos?",
+      caption=limit_tags("Cómo besa cada signo 💋🌶️ Busca el tuyo y comenta si le achuntamos 👇 Etiqueta a quien quieres que lo compruebe 😏\n\nHoróscopo picante 🌶️" + _PIC_TAGS)),
+]
+POSTS_ALL += PICANTE2

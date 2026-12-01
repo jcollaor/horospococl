@@ -65,10 +65,11 @@ def make_background(w, h, seed):
 def new_layer():
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); return im, ImageDraw.Draw(im)
 
-def sc_hook(text):
+def sc_hook(text, serie=None):
     im, d = new_layer()
     d.text((W // 2, 560), "  ".join(SYM[s] for s in SIGNS[:6]), font=F(SYMF, 44), fill=GOLD, anchor="ma")
     f = F(BOLD, 88); hh = block_h(text, f)
+    if serie: d.text((W // 2, 900 - hh // 2 - 85), serie, font=F(BOLD, 50), fill=(255, 120, 110), anchor="ma")
     text_block(d, text, f, 900 - hh // 2, WHITE)
     d.text((W // 2, 1250), "  ".join(SYM[s] for s in SIGNS[6:]), font=F(SYMF, 44), fill=GOLD, anchor="ma")
     return im
@@ -131,7 +132,7 @@ def footer():
     return np.asarray(im, np.float32) / 255.0
 
 def scenes_for(p):
-    k = p["kind"]; S = [(sc_hook(p["hook"]), 3.0)]
+    k = p["kind"]; S = [(sc_hook(p["hook"], p.get("serie")), 3.0)]
     if k == "top3":
         for i, (s, r) in enumerate(p["items"]):
             S.append((sc_top(3 - i, s, r), 3.3))
@@ -227,9 +228,9 @@ def render_meme(p):
         im = Image.fromarray(base).convert("RGBA"); d = ImageDraw.Draw(im)
         if slide == 0:
             d.text((MW // 2, 250), "  ".join(SYM[s] for s in SIGNS[:6]), font=F(SYMF, 50), fill=GOLD, anchor="ma")
-            if p.get("serie"):
-                d.text((MW // 2, 400), p["serie"], font=F(BOLD, 44), fill=(255, 120, 110), anchor="ma")
             f = F(BOLD, 92); hh = block_h(p["hook"], f, 900)
+            if p.get("serie"):
+                d.text((MW // 2, 640 - hh // 2 - 75), p["serie"], font=F(BOLD, 44), fill=(255, 120, 110), anchor="ma")
             text_block(d, p["hook"], f, 640 - hh // 2, WHITE)
             d.text((MW // 2, 1000), "  ".join(SYM[s] for s in SIGNS[6:]), font=F(SYMF, 50), fill=GOLD, anchor="ma")
             d.text((MW // 2, 1120), "Desliza y busca tu signo  »", font=F(MED, 46), fill=LAV, anchor="ma")
