@@ -227,6 +227,8 @@ def render_meme(p):
         im = Image.fromarray(base).convert("RGBA"); d = ImageDraw.Draw(im)
         if slide == 0:
             d.text((MW // 2, 250), "  ".join(SYM[s] for s in SIGNS[:6]), font=F(SYMF, 50), fill=GOLD, anchor="ma")
+            if p.get("serie"):
+                d.text((MW // 2, 400), p["serie"], font=F(BOLD, 44), fill=(255, 120, 110), anchor="ma")
             f = F(BOLD, 92); hh = block_h(p["hook"], f, 900)
             text_block(d, p["hook"], f, 640 - hh // 2, WHITE)
             d.text((MW // 2, 1000), "  ".join(SYM[s] for s in SIGNS[6:]), font=F(SYMF, 50), fill=GOLD, anchor="ma")

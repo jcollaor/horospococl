@@ -266,3 +266,23 @@ MENU = [menu_post("x01", "2026-12-05", [
     "Sopaipillas, aunque haga 30 grados",
 ])]
 POSTS_ALL += MENU
+
+# Serie "Horóscopo picante 🌶️" (sábados): coqueteo con humor, nada explícito (para no perder recomendaciones).
+PICANTE = [dict(id="m22", date="2026-12-12", kind="meme", serie="HORÓSCOPO PICANTE",
+      hook="Cómo coquetea cada signo",
+      items=weekly(["“Estoy afuera”. No avisó que venía.",
+                    "Te invita a comer. La comida ES el coqueteo.",
+                    "Te manda 40 memes seguidos. Eso es amor.",
+                    "“¿Llegaste bien a tu casa?” Y lo dice en serio.",
+                    "Sube una historia regia y espera tu reacción",
+                    "Se acuerda de TODO lo que le contaste",
+                    "Coquetea con todos. Pero contigo, distinto.",
+                    "Una mirada. Una sola. Y quedaste.",
+                    "“¿Y si nos arrancamos a la playa este finde?”",
+                    "Te hace un espacio en su agenda. Literal.",
+                    "Te habla de teorías conspirativas a las 3 AM",
+                    "Ya le puso nombre a sus futuros hijos"]),
+      caption=limit_tags("Cómo coquetea cada signo 🌶️😏 Desliza 👉 y etiqueta a quien te coquetea así 👀 "
+                         "¿Le achuntamos con el tuyo? Comenta tu signo 👇\n\nNueva serie: Horóscopo picante, todos los sábados 🌶️"
+                         "\n\n#horoscopopicante #coqueteo #signos " + TAGS))]
+POSTS_ALL += PICANTE
